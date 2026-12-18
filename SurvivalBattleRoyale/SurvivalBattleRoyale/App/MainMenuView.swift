@@ -10,9 +10,9 @@ struct MainMenuView: View {
             VStack(alignment: .leading, spacing: 24) {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("SURVIVAL").font(.system(size: 15, weight: .black, design: .rounded)).kerning(5).foregroundStyle(.orange)
-                        Text("BATTLE ROYALE").font(.system(size: 29, weight: .black, design: .rounded)).kerning(1)
-                        Text("VIP  •  OFFLINE OPERATIONS").font(.system(size: 10, weight: .bold, design: .monospaced)).kerning(2).foregroundStyle(.white.opacity(0.5))
+                        Text("SURVIVAL").font(.system(size: 15, weight: .black, design: .rounded)).foregroundStyle(.orange)
+                        Text("BATTLE ROYALE").font(.system(size: 29, weight: .black, design: .rounded))
+                        Text("VIP  •  OFFLINE OPERATIONS").font(.system(size: 10, weight: .bold, design: .monospaced)).foregroundStyle(.white.opacity(0.5))
                     }
                     Spacer()
                     Image(systemName: "shield.lefthalf.filled").font(.system(size: 34)).foregroundStyle(.orange)
@@ -22,7 +22,7 @@ struct MainMenuView: View {
                     RoundedRectangle(cornerRadius: 28).fill(LinearGradient(colors: [Color(red: 0.19, green: 0.29, blue: 0.29), Color(red: 0.08, green: 0.12, blue: 0.14)], startPoint: .topLeading, endPoint: .bottomTrailing))
                     Image(systemName: "mountain.2.fill").resizable().scaledToFit().foregroundStyle(.white.opacity(0.07)).padding(22)
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("LAST SURVIVOR").font(.system(size: 11, weight: .black, design: .monospaced)).kerning(3).foregroundStyle(.orange)
+                        Text("LAST SURVIVOR").font(.system(size: 11, weight: .black, design: .monospaced)).foregroundStyle(.orange)
                         Text("Một mình giữa\nchiến trường.").font(.system(size: 30, weight: .heavy, design: .rounded))
                         Text("Đối đầu AI • Thu thập trang bị • Sống sót đến cuối cùng").font(.system(size: 12)).foregroundStyle(.white.opacity(0.65))
                     }.padding(24)
@@ -34,11 +34,11 @@ struct MainMenuView: View {
                 }
                 Button { showGame = true } label: {
                     HStack { Image(systemName: "play.fill"); Text("BẮT ĐẦU SINH TỒN"); Spacer(); Image(systemName: "arrow.right") }
-                        .font(.system(size: 15, weight: .black, design: .rounded)).kerning(1)
+                        .font(.system(size: 15, weight: .black, design: .rounded))
                         .padding(20).background(LinearGradient(colors: [.orange, Color(red: 0.82, green: 0.25, blue: 0.08)], startPoint: .leading, endPoint: .trailing)).clipShape(RoundedRectangle(cornerRadius: 17)).foregroundStyle(.white)
                 }
                 Button { showSettings = true } label: { Label("CÀI ĐẶT & HƯỚNG DẪN", systemImage: "slider.horizontal.3").font(.system(size: 12, weight: .bold)).foregroundStyle(.white.opacity(0.65)) }
-                Text("PHASE 1.0  •  SOLO TRAINING ISLAND").font(.system(size: 9, weight: .bold, design: .monospaced)).kerning(2).foregroundStyle(.white.opacity(0.3)).frame(maxWidth: .infinity)
+                Text("PHASE 1.0  •  SOLO TRAINING ISLAND").font(.system(size: 9, weight: .bold, design: .monospaced)).foregroundStyle(.white.opacity(0.3)).frame(maxWidth: .infinity)
             }.padding(22)
         }
         .fullScreenCover(isPresented: $showGame) { GameScreenView().environmentObject(profile) }
