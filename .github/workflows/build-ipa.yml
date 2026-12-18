@@ -24,7 +24,7 @@ jobs:
             sudo xcode-select -s /Applications/Xcode_16.2.app/Contents/Developer
           fi
           xcodebuild -version
-          xcodebuild -list -project SurvivalBattleRoyale.xcodeproj
+          xcodebuild -list -project SurvivalBattleRoyale/SurvivalBattleRoyale.xcodeproj
 
       - name: Prepare build folders
         run: mkdir -p build/logs build/Payload
@@ -49,7 +49,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          xcodebuild -project SurvivalBattleRoyale.xcodeproj -scheme SurvivalBattleRoyale -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' 2>&1 | tee build/logs/xcodebuild-unsigned.log
+          xcodebuild -project SurvivalBattleRoyale/SurvivalBattleRoyale.xcodeproj -scheme SurvivalBattleRoyale -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' 2>&1 | tee build/logs/xcodebuild-unsigned.log
           APP="build/DerivedData/Build/Products/Release-iphoneos/SurvivalBattleRoyale.app"
           test -d "$APP"
           cp -R "$APP" build/Payload/
@@ -84,7 +84,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          xcodebuild archive -project SurvivalBattleRoyale.xcodeproj -scheme SurvivalBattleRoyale -configuration Release -destination 'generic/platform=iOS' -archivePath build/SurvivalBattleRoyale.xcarchive DEVELOPMENT_TEAM="$IOS_TEAM_ID" CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="Apple Distribution" CODE_SIGNING_ALLOWED=YES PROVISIONING_PROFILE="$PROFILE_UUID" PROVISIONING_PROFILE_SPECIFIER="$PROFILE_UUID" 2>&1 | tee build/logs/xcodebuild-signed.log
+          xcodebuild archive -project SurvivalBattleRoyale/SurvivalBattleRoyale.xcodeproj -scheme SurvivalBattleRoyale -configuration Release -destination 'generic/platform=iOS' -archivePath build/SurvivalBattleRoyale.xcarchive DEVELOPMENT_TEAM="$IOS_TEAM_ID" CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="Apple Distribution" CODE_SIGNING_ALLOWED=YES PROVISIONING_PROFILE="$PROFILE_UUID" PROVISIONING_PROFILE_SPECIFIER="$PROFILE_UUID" 2>&1 | tee build/logs/xcodebuild-signed.log
           cat > build/ExportOptions.plist <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
